@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Vibe — Descubra lugares</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header><div class="header-inner">
+  <div class="logo">vibe<span></span></div>
+  <nav class="header-nav">
+    <button class="active" data-section="home" onclick="showSection('home')">Início</button>
+    <button data-section="feedSection" onclick="showSection('feedSection')">Feed</button>
+    <button data-section="listsSection" onclick="showSection('listsSection')">Listas</button>
+    <button data-section="mapSection" onclick="showSection('mapSection')">Mapa</button>
+    <button data-section="profileSection" onclick="showSection('profileSection')">Perfil</button>
+  </nav>
+  <div class="profile-mini">A</div>
+</div></header>
+
+<main>
+<section id="home">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Descubra. Experimente. Compartilhe.</div>
+      <h1>Seu próximo lugar favorito está aqui.</h1>
+      <p>Encontre lugares que combinam com você, veja o que seus amigos estão curtindo e monte seu próprio ranking.</p>
+      <div class="search"><input id="searchInput" placeholder="Buscar restaurante, café, pizza..."><button onclick="doSearch()">Buscar</button></div>
+    </div>
+    <div class="hero-card"><div class="emoji">🍝</div><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80" alt="La Tavola" onerror="this.remove()"><div class="hero-scrim"></div><div class="hero-info"><small>🔥 Em alta hoje</small><strong>La Tavola</strong><small>Italiana · São José do Rio Preto</small></div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2>Explore por categoria</h2></div>
+    <div class="chips">
+      <button class="chip active" onclick="filterCat('Todos',this)">Todos</button>
+      <button class="chip" onclick="filterCat('Restaurante',this)">🍽️ Restaurantes</button>
+      <button class="chip" onclick="filterCat('Café',this)">☕ Cafés</button>
+      <button class="chip" onclick="filterCat('Pizza',this)">🍕 Pizza</button>
+      <button class="chip" onclick="filterCat('Hambúrguer',this)">🍔 Hambúrguer</button>
+      <button class="chip" onclick="filterCat('Sobremesa',this)">🍰 Doces</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2>Para você</h2><button class="see" onclick="toast('Mostrando recomendações personalizadas')">Ver todos →</button></div>
+    <div id="placeGrid" class="grid"></div><div id="empty" class="empty">Nenhum lugar encontrado.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2>Seu ranking</h2><button class="see" onclick="showSection('listsSection')">Ver tudo →</button></div>
+    <div id="rankPreview" class="rank-list"></div>
+    <div id="rankEmpty" class="empty">Marque lugares como "Já fui" pra montar seu ranking.</div>
+  </div>
+</section>
+
+<section id="feedSection" class="section" style="display:none">
+  <div class="section-head"><h2>Feed dos amigos</h2></div>
+  <div id="feedList"></div>
+</section>
+
+<section id="listsSection" class="section" style="display:none">
+  <div class="section-head"><h2>Minhas listas</h2></div>
+  <div class="chips" id="listsChips">
+    <button class="chip active" onclick="filterLists('been',this)">✓ Visitados</button>
+    <button class="chip" onclick="filterLists('want',this)">♡ Quero ir</button>
+  </div>
+  <div id="listsContent" class="rank-list-full" style="margin-top:17px"></div>
+</section>
+
+<section id="mapSection" class="section" style="display:none">
+  <div class="section-head"><h2>Descobrir no mapa</h2></div>
+  <div class="map"><div class="road"></div><div class="pin pn1"><span>🍕</span></div><div class="pin pn2"><span>☕</span></div><div class="pin pn3"><span>🍔</span></div><div class="pin pn4"><span>🍣</span></div></div>
+  <p style="color:var(--muted);margin-top:13px;font-size:14px">Mapa demonstrativo — os pontos representam lugares recomendados próximos a você.</p>
+</section>
+
+<section id="profileSection" class="section" style="display:none">
+  <div class="profile">
+    <div><div class="profile-avatar">A</div><h3>Anderson</h3><p>Explorador gastronômico</p><button class="chip" onclick="toast('Perfil em modo demonstração')">Editar perfil</button></div>
+    <div><h2 style="margin-bottom:18px">Minha jornada</h2><div class="stats">
+      <div class="stat"><strong id="statBeen">0</strong><span>LUGARES VISITADOS</span></div>
+      <div class="stat"><strong id="statWant">0</strong><span>QUERO IR</span></div>
+      <div class="stat"><strong id="statFriends">0</strong><span>AMIGOS</span></div>
+    </div></div>
+  </div>
+</section>
+</main>
+
+<nav class="bottom-nav">
+<button class="nav-btn active" data-section="home" onclick="showSection('home')"><span>⌂</span>Início</button>
+<button class="nav-btn" data-section="feedSection" onclick="showSection('feedSection')"><span>◎</span>Feed</button>
+<button class="nav-btn" data-section="listsSection" onclick="showSection('listsSection')"><span>☰</span>Listas</button>
+<button class="nav-btn" data-section="mapSection" onclick="showSection('mapSection')"><span>⌖</span>Mapa</button>
+<button class="nav-btn" data-section="profileSection" onclick="showSection('profileSection')"><span>◉</span>Perfil</button>
+</nav>
+<div id="toast" class="toast"></div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <button class="modal-close" onclick="closeModal()">Cancelar</button>
+  </div>
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
